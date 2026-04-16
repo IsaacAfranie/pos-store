@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POS System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/payment.css">
+</head>
+<body>
+
+<!-- Toast container -->
+<div id="toast-container"></div>
+
+<!-- ══════════════════════════════════════════════════════════
+     LOGIN SCREEN
+══════════════════════════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-card">
+    <h2>⬡ POS System</h2>
+    <p>Sign in to your account to continue</p>
+    <div id="login-error"></div>
+    <div class="form-group">
+      <label>Username</label>
+      <input id="login-username" type="text" placeholder="Enter username" autocomplete="username">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input id="login-password" type="password" placeholder="Enter password" autocomplete="current-password"
+             onkeydown="if(event.key==='Enter') doLogin()">
+    </div>
+    <button class="btn btn-primary btn-full btn-lg" onclick="doLogin()" id="login-btn" style="margin-top:8px">
+      Sign In
+    </button>
+    <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);font-size:0.78rem;color:var(--text-3);text-align:center">
+      Default credentials: <span style="color:var(--text-2)">admin / Admin@123</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     MAIN APP SHELL
+══════════════════════════════════════════════════════════ -->
+<div class="app-shell" id="app-shell" style="display:none">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <h1>⬡ POS</h1>
+      <p>Point of Sale System</p>
+    </div>
+
+    <div class="sidebar-section">
+      <span>Main</span>
+    </div>
+    <ul class="sidebar-nav">
+      <li>
+        <button class="nav-link" data-page="dashboard" onclick="navigate('dashboard')">
+          <span class="icon">📊</span><span>Dashboard</span>
+        </button>
+      </li>
+      <li>
+        <button class="nav-link" data-page="checkout" onclick="navigate('checkout')">
+          <span class="icon">🛒</span><span>Point of Sale</span>
+        </button>
+      </li>
+    </ul>
+
+    <div class="sidebar-section">
+      <span>Management</span>
+    </div>
+    <ul class="sidebar-nav">
+      <li>
+        <button class="nav-link" data-page="products" onclick="navigate('products')">
+          <span class="icon">📦</span><span>Products</span>
+        </button>
+      </li>
+      <li>
+        <button class="nav-link" data-page="inventory" onclick="navigate('inventory')">
+          <span class="icon">🗃</span><span>Inventory</span>
+        </button>
+      </li>
+      <li>
+        <button class="nav-link" data-page="customers" onclick="navigate('customers')">
+          <span class="icon">👥</span><span>Customers</span>
+        </button>
+      </li>
+      <li>
+        <button class="nav-link" data-page="sales" onclick="navigate('sales')">
+          <span class="icon">🧾</span><span>Sales History</span>
+        </button>
+      </li>
+    </ul>
+
+    <div class="sidebar-section" data-role="admin,manager">
+      <span>Analytics</span>
+    </div>
+    <ul class="sidebar-nav">
+      <li data-role="admin,manager">
+        <button class="nav-link" data-page="reports" onclick="navigate('reports')">
+          <span class="icon">📈</span><span>Reports</span>
+        </button>
+      </li>
+      <li data-role="admin,manager">
+        <button class="nav-link" data-page="payments" onclick="navigate('payments')">
+          <span class="icon">💳</span><span>Payments</span>
+        </button>
+      </li>
+      <li data-role="admin">
+        <button class="nav-link" data-page="users" onclick="navigate('users')">
+          <span class="icon">🔐</span><span>Users</span>
+        </button>
+      </li>
+    </ul>
+
+    <!-- User chip -->
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="user-avatar" id="user-avatar">?</div>
+        <div class="user-info">
+          <div class="name" id="user-name">Loading…</div>
+          <div class="role" id="user-role">—</div>
+        </div>
+        <button class="logout-btn" onclick="logout()" title="Logout">⏻</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <span class="topbar-title" id="topbar-title">Dashboard</span>
+      <div class="topbar-actions">
+        <span id="topbar-date" style="font-size:0.78rem;color:var(--text-2);font-family:'Space Mono',monospace"></span>
+      </div>
+    </div>
+    <div class="page-content" id="page-content">
+      <!-- Page content rendered here -->
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="js/core.js"></script>
+<script src="js/checkout.js"></script>
+<script src="js/payment.js"></script>
+<script src="js/modules.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
